@@ -8,7 +8,11 @@ import { createRoot } from "react-dom/client";
 const appName = import.meta.env.VITE_APP_NAME || "Boateng Alfred";
 
 createInertiaApp({
-    title: (title) => (title ? `${title} — ${appName}` : appName),
+    title: (title) => {
+        if (!title) return appName;
+        // Pages that set a full title (e.g. the homepage) keep it as-is.
+        return title.startsWith("Boateng Alfred") ? title : `${title} — ${appName}`;
+    },
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.jsx`,
